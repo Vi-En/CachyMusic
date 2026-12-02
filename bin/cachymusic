@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SOURCE="$(readlink -f -- "${BASH_SOURCE[0]}")"
+DIR="$(dirname -- "$SOURCE")"
+if [ "${1:-}" = "uninstall" ] || [ "${1:-}" = "--uninstall" ]; then
+  shift
+  exec python3 "$DIR/purge-user-data.py" "$@"
+fi
+exec python3 "$DIR/desktop-launcher.py" "$@"

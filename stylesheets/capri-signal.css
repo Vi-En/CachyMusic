@@ -1,0 +1,78 @@
+@layer desktop-refinements {
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]){
+--shape-action:2px;--shape-field:2px;--shape-dialog:2px;--shape-nav:0;--shape-icon:2px;--shape-thumb:2px;--shape-primary:3px;
+--poster-accent:var(--accent-color);--poster-secondary:#55e4ec;--poster-name:"NIGHT DISTRICT";--poster-kicker:"OPTICAL AUDIO";
+--poster-art:var(--neon-art);--poster-rail:var(--neon-rail);--poster-cut:repeating-linear-gradient(90deg,transparent 0 22px,#55e4ec0d 22px 23px);
+}
+:root[data-theme="afterimage-runner"]{
+--poster-secondary:#ff286c;
+--poster-cut:linear-gradient(116deg,#ffef0024 0 13%,transparent 13% 89%,#ff286c2e 89%);
+--poster-art:url('../resources/images/prints/afterimage-runner.svg');
+}
+:root[data-theme="capri-signal"]{
+--poster-secondary:#ff094a;
+--poster-art:url('../resources/images/prints/capri-signal.svg');
+--poster-rail:linear-gradient(90deg,#ff094a 0 12%,transparent 12% 14%,#086fe8 14% 17%,transparent 17% 83%,#27f577 83% 95%,#ff094a 95%);
+--poster-cut:linear-gradient(125deg,#ff094a38 0 10%,transparent 10% 85%,#27f5771a 85%);
+}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) :is(.topBar,.mobileTabBar,.persistentMiniPlayer,.settingsSectionHeader,.settingsHubHeader,.modalHeader,.slskModalHeader,.libraryTabs,.infoPanelHeader,.slskResultsHeader){background:var(--poster-cut) center/100% 100% no-repeat,var(--poster-rail) bottom/100% 2px no-repeat,var(--bg-surface-1);border-block-end:1px solid var(--poster-accent);}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) :is(.settingsSectionPanel,.trackListPanel,#infoPanel,.slskResultsCon,.modalCard,.slskModalCard,.cachyToast){border-radius:2px;border-inline-start:2px solid var(--poster-secondary);}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) :is(.formatFilterPill,.slskChip,.peqDspBtn,.settingsCatBtn,.libTab,.wsTabBtn){border-radius:2px;}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) :is(.settingsSectionHeader h3,.settingsHubHeader h2,.infoPanelHeader h2,.modalHeader h2){font-weight:800;letter-spacing:.045em;}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck){background:var(--poster-art) bottom/100% 42% no-repeat,var(--bg-canvas);}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .deckArtworkWrapper{mask-image:linear-gradient(#000 60%,transparent 100%);}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .trackMeta{border-inline-start:0;border-block-start:1px solid var(--poster-secondary);background:var(--poster-rail) bottom/100% 2px no-repeat;padding-block:12px 8px;}
+:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn{border-radius:3px;box-shadow:4px 3px var(--poster-secondary);}
+:root[data-theme="capri-signal"] .playerDeck .turntableStage>.visualizerDock{opacity:.88;mask-image:none;filter:none;}
+:root[data-theme="capri-signal"] :is(.wsTabBtn,.libTab,.settingsCatBtn,.deckActionBtn,.mobileTabBtn,.slskChip,.formatFilterPill):is(.active,[aria-selected="true"],[aria-pressed="true"],[aria-current="page"]){box-shadow:inset 0 -2px #27f577,inset 3px 0 #ff094a;border-radius:2px;}
+:root[data-theme="capri-signal"] :is(.actionBtn,.topBtn,.peqDspBtn):not(:disabled):active{box-shadow:inset 2px 0 #ff094a,inset -2px 0 #086fe8;}
+@keyframes capri-interference{0%,100%{background-position:0 0,bottom}35%{background-position:-8px 0,bottom}70%{background-position:5px 0,bottom}}
+@media(prefers-reduced-motion:no-preference){:root[data-theme="capri-signal"]:not([data-reduced-motion="true"]) :is(.settingsSectionHeader,.modalHeader,.libraryTabs):is(:hover,:focus-within){animation:capri-interference .32s ease-out 1;}}
+/* Remove decorative hero text overlays from Capri and Runner main player. */
+@media(min-width:1100px) and (min-height:650px){
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) body.metadata-collapsed.tracklist-collapsed .playerDeck:not(.empty-deck) .turntableStage::before,
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) body.metadata-collapsed.tracklist-collapsed .playerDeck:not(.empty-deck) .turntableStage::after{content:none;display:none;}
+:root[data-theme="night-district"] body.metadata-collapsed.tracklist-collapsed .playerDeck:not(.empty-deck) .turntableStage::before{content:var(--poster-name);position:absolute;left:2%;top:20%;max-width:24%;font:900 clamp(20px,3.3vw,58px)/.92 system-ui,sans-serif;letter-spacing:-.07em;color:var(--poster-accent);pointer-events:none;z-index:1;}
+:root[data-theme="night-district"] body.metadata-collapsed.tracklist-collapsed .playerDeck:not(.empty-deck) .turntableStage::after{content:var(--poster-kicker);position:absolute;right:2%;top:22%;max-width:23%;font:700 clamp(10px,1.15vw,18px)/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--poster-accent);border-block:1px solid var(--poster-secondary);padding-block:8px;pointer-events:none;z-index:1;}
+}
+@media(max-width:768px),(max-height:500px){:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck){background-image:linear-gradient(transparent 48%,#0007),var(--poster-art);background-size:100% 100%,100% 38%;}}
+@media(forced-colors:active){:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) :is(.playerDeck,.topBar,.mobileTabBar,.persistentMiniPlayer,.trackMeta,.settingsSectionHeader,.settingsHubHeader,.modalHeader,.slskModalHeader,.libraryTabs,.infoPanelHeader,.slskResultsHeader){background-image:none!important;}:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .turntableStage::before,:root:is([data-theme="capri-signal"],[data-theme="night-district"],[data-theme="afterimage-runner"]) .turntableStage::after{display:none;}}
+}
+
+/* Two distinct graphic systems; accents describe state, never every boundary. */
+@layer desktop-refinements {
+:root[data-theme="capri-signal"]{--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--mobile-print:url('../resources/images/prints/capri-signal-mobile.svg');--quiet-chrome:#18111e;--graphic-edge:#ff094a;--graphic-detail:#086fe8;}
+:root[data-theme="afterimage-runner"]{--cut:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);--mobile-print:url('../resources/images/prints/afterimage-runner-mobile.svg');--quiet-chrome:#142c38;--graphic-edge:#48dbe5;--graphic-detail:#ff286c;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) :is(.topBar,.mobileTabBar,.persistentMiniPlayer,.settingsSectionHeader,.settingsHubHeader,.modalHeader,.slskModalHeader,.libraryTabs,.infoPanelHeader,.slskResultsHeader){background:var(--quiet-chrome);border-block-end:1px solid var(--border-divider);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) :is(.wsTabBtn,.libTab,.settingsCatBtn,.deckActionBtn,.mobileTabBtn){border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-secondary);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) :is(.wsTabBtn,.libTab,.settingsCatBtn,.deckActionBtn,.mobileTabBtn):is(.active,[aria-selected="true"],[aria-pressed="true"],[aria-current="page"]){background:var(--accent-surface);box-shadow:inset 0 -2px var(--accent-color);color:var(--text-primary);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) :is(.topBtn,.actionBtn,.peqDspBtn,.signalPathBadge,.eqDeckBtn,.muteBtn){border-radius:3px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck){background:var(--bg-canvas);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .turntableStage{background:var(--poster-art) center/100% 100% no-repeat;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .deckTopControls{background:var(--quiet-chrome);border:0;border-bottom:1px solid var(--border-divider);border-radius:0;padding:0;gap:2px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .trackMeta{background:var(--quiet-chrome);border:0;border-inline-start:3px solid var(--graphic-edge);background-image:linear-gradient(135deg,transparent 50%,var(--graphic-edge) 50%);background-position:right top;background-size:16px 16px;background-repeat:no-repeat;padding:12px 16px;align-items:start;text-align:start;gap:3px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .trackMeta :is(#trackName,#artistName,.albumName){text-align:start;align-self:start;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .trackMeta #trackName{font-weight:750;letter-spacing:-.025em;font-style:normal;}
+:root[data-theme="afterimage-runner"] .trackMeta #trackName{font-style:italic;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck .metaBadgeRow{justify-content:space-between;border-top:1px solid var(--border-divider);padding-top:6px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck .mediaCon{background:none;border:0;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .mediaBtn:not(.playPauseBtn){background:transparent;border:0;box-shadow:none;width:min(100%,56px);min-height:44px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .mediaBtn:is(.active,.repeat-one):not(.playPauseBtn){color:var(--text-accent);background:var(--accent-surface);}
+/* Only the primary action has a strong silhouette. Hit target remains rectangular. */
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn{position:relative;isolation:isolate;background:transparent!important;border:0;box-shadow:none!important;width:min(100%,76px);height:60px;min-height:44px;color:var(--text-on-accent);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::before,:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::after{content:"";position:absolute;pointer-events:none;clip-path:var(--cut);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::before{inset:3px 0 0 3px;background:var(--graphic-detail);z-index:-2;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::after{inset:0 3px 3px 0;background:var(--accent-color);z-index:-1;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"],[data-theme="night-district"]) .progressPlayheadTrack{inset:0 auto 0 calc(100% * var(--progress-ratio,0));width:0;transform:none;will-change:auto;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mobileTabBar{gap:0;background:var(--quiet-chrome);border-top:1px solid var(--border-divider);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mobileTabBtn{min-height:52px;}
+@media(max-width:768px){
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .turntableStage{background-image:var(--mobile-print);background-size:100% auto;background-position:center top;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"])[data-presentation="thematic"] .playerDeck:not(.empty-deck) .turntableCon{max-width: min(100%, 320px);}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .trackMeta{padding:8px 12px;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .deckTopControls .deckActionBtn{min-height:44px;flex:1 1 0;}
+:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck:not(.empty-deck) .deckTopControls{width:min(100%,320px);}
+}
+@media(max-height:500px){:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn{height:48px;}:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mobileTabBtn{min-height:44px;}}
+@media(forced-colors:active){:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .playerDeck .turntableStage{background-image:none;}:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none;}:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::before,:root:is([data-theme="capri-signal"],[data-theme="afterimage-runner"]) .mediaCon .playPauseBtn::after{display:none;}}
+}

@@ -1,0 +1,390 @@
+
+@layer layout {
+    
+    .ambientAtmosphere,
+    .ambientAuraGlow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: var(--z-ambient);
+    }
+    .visualizerDock {
+        position: fixed;
+        inset: auto 0 0 0;
+        height: clamp(5rem, 13dvh, 9.5rem);
+        pointer-events: none;
+        z-index: var(--z-visualizer);
+        contain: strict;
+        opacity: 0.72;
+    }
+    .visualizerCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    
+    .topBar {
+        position: relative;
+        z-index: var(--z-header);
+        flex: 0 0 auto;
+        min-height: var(--topbar-height);
+        padding: var(--safe-top) max(var(--space-md), var(--safe-right)) var(--space-xs) max(var(--space-md), var(--safe-left));
+        display: grid;
+        grid-template-columns: auto minmax(180px, 1fr) auto;
+        align-items: center;
+        gap: var(--space-sm);
+        background: var(--bg-chrome, var(--bg-surface-1));
+        border-bottom: 0;
+    }
+    /* A dedicated window-controls-overlay strip. Zero height in normal browsers,
+       Android and unsupported desktop shells. Native caption buttons are not duplicated. */
+    .windowTitleBar {
+        flex: 0 0 auto;
+        height: max(env(titlebar-area-height, 0px), var(--wco-titlebar-height, 0px));
+        overflow: hidden;
+        position: relative;
+        z-index: var(--z-header);
+        background: var(--window-title-color, var(--bg-chrome, var(--bg-surface-1)));
+        color: var(--window-title-ink, var(--text-primary));
+        user-select: none;
+    }
+    .windowTitleBarLabel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--wco-titlebar-x, env(titlebar-area-x, 0px));
+        width: var(--wco-titlebar-width, env(titlebar-area-width, 100%));
+        padding-inline: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: .035em;
+        -webkit-app-region: drag;
+        app-region: drag;
+    }
+    .windowTitleBarMark {
+        flex: 0 0 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-color, currentColor);
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-width: 0;
+    }
+    .workspaceSwitcher {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3xs);
+        padding: 3px;
+        border-radius: var(--radius-full);
+        background: var(--bg-surface-2);
+        border: 1px solid var(--border-subtle);
+    }
+    .searchContainer {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        max-width: 34rem;
+        justify-self: center;
+        width: 100%;
+    }
+    .topActions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+    
+    .folderTray {
+        position: relative;
+        z-index: var(--z-tray);
+        display: none;
+        flex-direction: column;
+        gap: var(--space-xs);
+        padding: var(--space-sm) var(--space-md);
+        background: var(--bg-surface-1);
+        border-bottom: 1px solid var(--border-medium);
+        box-shadow: var(--shadow-card);
+    }
+    .folderTray.open {
+        display: flex;
+    }
+    .folderTrayHeader {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+    .folderTrayLabel {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: var(--font-xs);
+        font-weight: 700;
+        color: var(--text-accent);
+        letter-spacing: 0.06em;
+    }
+    .folderTrayHelp {
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    .folderTrayControls {
+        flex: 1 1 260px;
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+    .folderInputWrapper {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        gap: var(--space-2xs);
+        min-width: 0;
+    }
+    
+    .gridContainer {
+        position: relative;
+        z-index: var(--z-content);
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(215px, 16rem) minmax(320px, 1fr) minmax(260px, 23.5rem);
+        gap: clamp(0.35rem, 0.7vw, 0.7rem);
+        padding: var(--space-xs) max(var(--space-sm), var(--safe-right)) var(--space-xs) max(var(--space-sm), var(--safe-left));
+    }
+    body.metadata-collapsed .gridContainer {
+        grid-template-columns: 0px minmax(320px, 1fr) minmax(260px, 23.5rem);
+    }
+    body.tracklist-collapsed .gridContainer {
+        grid-template-columns: minmax(215px, 16rem) minmax(320px, 1fr) 0px;
+    }
+    body.metadata-collapsed.tracklist-collapsed .gridContainer {
+        grid-template-columns: 0px 1fr 0px;
+    }
+    .panel {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-surface-1);
+        border: var(--panel-border-width) solid var(--border-subtle);
+        border-radius: var(--surface-radius);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        transition: opacity var(--transition-fast), border-color var(--transition-fast);
+    }
+    body.metadata-collapsed #infoPanel {
+        opacity: 0;
+        pointer-events: none;
+        border-color: transparent;
+    }
+    body.tracklist-collapsed .trackListPanel {
+        opacity: 0;
+        pointer-events: none;
+        border-color: transparent;
+    }
+    
+    .soulseekWorkspace,
+    .settingsWorkspace {
+        position: relative;
+        z-index: var(--z-content);
+        flex: 1 1 auto;
+        min-height: 0;
+        display: none;
+        flex-direction: column;
+        padding: var(--space-md) max(var(--space-md), var(--safe-right)) var(--space-md) max(var(--space-md), var(--safe-left));
+        overflow-y: auto;
+        scroll-padding-bottom: max(16px, var(--safe-bottom));
+        gap: var(--space-md);
+    }
+    body.view-soulseek .gridContainer,
+    body.view-settings .gridContainer {
+        display: none;
+    }
+    body.view-soulseek .soulseekWorkspace {
+        display: flex;
+        animation: viewEnter var(--transition-base);
+    }
+    body.view-settings .settingsWorkspace {
+        display: flex;
+        animation: viewEnter var(--transition-base);
+    }
+    
+    .soulseekWorkspace[data-slsk-subview="transfers"] .slskControlsPanel,
+    .soulseekWorkspace[data-slsk-subview="transfers"] .slskResultsCon {
+        display: none;
+    }
+    .soulseekWorkspace[data-slsk-subview="results"] .slskTransfersDrawer {
+        display: none;
+    }
+    .soulseekWorkspace[data-slsk-subview="transfers"] .slskTransfersDrawer {
+        display: flex;
+    }
+    
+    .persistentMiniPlayer {
+        position: relative;
+        flex: 0 0 auto;
+        margin: 0 max(var(--space-md), var(--safe-right)) max(0.35rem, var(--safe-bottom)) max(var(--space-md), var(--safe-left));
+        z-index: var(--z-mini-player);
+        display: none;
+        grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.4fr) auto;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 0.3rem var(--space-md);
+        background: var(--bg-chrome, var(--bg-surface-1));
+        border: 1px solid var(--border-control);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-modal);
+    }
+    
+    :root:not([data-runtime="php-desktop"]):not([data-runtime="android-apk"]):not([data-dac="external"]) #settingsRowHwGain {
+        display: none;
+    }
+    :root[data-runtime="standalone-pwa"] #slskSyncCurrentDirBtn {
+        display: none;
+    }
+    /* Mobile Navigation Bar (Hidden on Desktop) */
+    .mobileTabBar {
+        display: none;
+    }
+    .mobileOnly {
+        display: none;
+    }
+    /* Short Desktop / Laptop Screen Compaction (max-height: 760px) */
+    @media (min-width: 769px) and (max-height: 760px) {
+        .topBar {
+            min-height: 2.65rem;
+            padding-block: 0.25rem;
+        }
+        .gridContainer {
+            gap: 0.35rem;
+            padding: 0.35rem max(var(--space-xs), var(--safe-right)) 0.35rem max(var(--space-xs), var(--safe-left));
+        }
+        .persistentMiniPlayer {
+            padding: 0.25rem var(--space-sm);
+            gap: var(--space-xs);
+        }
+        .soulseekWorkspace,
+        .settingsWorkspace {
+            padding: var(--space-sm) max(var(--space-md), var(--safe-right)) var(--space-sm) max(var(--space-md), var(--safe-left));
+            gap: var(--space-sm);
+        }
+    }
+    
+    @media (max-width: 1120px) {
+        .gridContainer {
+            grid-template-columns: 0px minmax(300px, 1fr) minmax(245px, 19.5rem);
+        }
+        body.metadata-expanded .gridContainer {
+            grid-template-columns: minmax(220px, 17.5rem) minmax(280px, 1fr) minmax(235px, 18.5rem);
+        }
+        .topBar {
+            grid-template-columns: auto minmax(140px, 1fr) auto;
+            gap: var(--space-xs);
+        }
+    }
+    /* Responsive Mobile Breakpoint (Portrait <= 768px or Landscape Mobile <= 500px height) */
+    @media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+        .desktopOnly {
+            display: none;
+        }
+        .mobileOnly {
+            display: inline;
+        }
+        .workspaceSwitcher {
+            display: none;
+        }
+        .gridContainer {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        body.metadata-collapsed .gridContainer,
+        body.tracklist-collapsed .gridContainer,
+        body.metadata-collapsed.tracklist-collapsed .gridContainer {
+            display: flex;
+        }
+        .panel {
+            display: none;
+            flex: 1 1 auto;
+            width: 100%;
+            opacity: 1;
+            pointer-events: auto;
+            border-color: var(--border-subtle);
+            border-radius: var(--radius-sm);
+        }
+        .panel.mobileActive {
+            display: flex;
+            animation: viewEnter var(--transition-base);
+        }
+        .persistentMiniPlayer {
+            margin: 0;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.2rem 0.45rem;
+            padding: 0.28rem 0.45rem;
+            border-radius: var(--radius-sm);
+        }
+        .miniPlayerCenter {
+            display: contents;
+        }
+        .miniScrubberRow {
+            grid-column: 1 / -1;
+        }
+        .miniVolumeCon,
+        .miniDeckReturnBtn {
+            display: none;
+        }
+        .miniPlayerRight {
+            display: none;
+        }
+        .mobileTabBar {
+            position: relative;
+            flex: 0 0 auto;
+            z-index: var(--z-mobile-nav);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            min-height: var(--mobile-tabbar-height);
+            padding: 0.15rem var(--safe-right) var(--safe-bottom) var(--safe-left);
+            background: var(--bg-chrome, var(--bg-surface-1));
+            border-top: 1px solid var(--border-surface);
+        }
+        .mobileTabBtn {
+            min-height: var(--touch-min);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            color: var(--text-secondary);
+            font-size: var(--font-3xs);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border-radius: var(--radius-sm);
+        }
+        .mobileTabBtn.active {
+            color: var(--text-accent);
+            background: var(--accent-surface);
+        }
+    }
+    @media (max-width: 520px) {
+        .searchKbdShortcut,
+        #topSettingsBtn span {
+            display: none;
+        }
+        .searchContainer input {
+            padding-right: 0.55rem;
+        }
+        .topBtn {
+            padding: 0.35rem 0.55rem;
+            font-size: var(--font-2xs);
+        }
+    }
+}

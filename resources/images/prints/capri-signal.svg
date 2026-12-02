@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+<title>Capri: fractured crimson print</title>
+<defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff094a" stop-opacity=".32"/><stop offset="1" stop-color="#ff094a" stop-opacity=".04"/></linearGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ff094a" stop-opacity="0"/><stop offset=".35" stop-color="#ff094a" stop-opacity=".32"/><stop offset="1" stop-color="#ff094a" stop-opacity="0"/></linearGradient></defs>
+<!-- Deliberate hair-like silhouettes, with a quiet central opening. -->
+<path fill="url(#ink)" d="M0 0H326L197 111 298 78 113 267 153 151 0 232Z"/>
+<path fill="#ff094a" opacity=".74" d="M0 39L206 0 109 83 182 57 0 204Z"/>
+<path fill="#27f577" opacity=".62" d="M0 212L91 154 43 246 0 268Z"/>
+<path fill="#086fe8" opacity=".8" d="M0 277L76 238 58 253 0 294Z"/>
+<path fill="url(#ink)" d="M1200 94L970 215 1046 193 903 333 1043 283 983 395 1200 325Z"/>
+<path fill="#ff094a" opacity=".75" d="M1200 196L1026 299 1092 284 985 401 1200 336Z"/>
+<path fill="#27f577" opacity=".56" d="M1200 336L1119 364 1200 391Z"/>
+<path fill="#086fe8" opacity=".7" d="M1200 400L1105 398 1144 409 1200 415Z"/>
+<g fill="none" stroke="#ff094a" stroke-width="1.5" opacity=".46"><path d="M0 325H115L163 277H270"/><path d="M1200 65H1096L1053 108H949"/></g>
+<path fill="url(#edge)" d="M344 0H348V500H344ZM852 0H856V500H852Z" opacity=".34"/>
+</svg>

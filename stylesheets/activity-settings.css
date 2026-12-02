@@ -1,0 +1,53 @@
+/* Activity and settings refinement — shared by inline and dialog presentations. */
+#listeningContent .listeningToolbar {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;max-width:580px;}
+#listeningContent .activityPeriodLabel {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+#listeningContent .listeningToolbar select {width:100%;min-width:0;}
+#listeningContent #listeningExport {min-height:44px;}
+#listeningContent #listeningDayDetail {white-space:pre-line;line-height:1.65;min-height:5em;font-variant-numeric:tabular-nums;}
+#listeningContent .listeningSectionHeading {margin:12px 0 4px;font-size:1.1rem;font-weight:650;text-transform:none;letter-spacing:0;}
+#listeningContent ol {border:1px solid var(--border-subtle);border-radius:var(--surface-radius,10px);padding-inline:12px;background:var(--bg-surface-1);}
+#listeningContent li {grid-template-columns:2.4ch minmax(0,1fr) auto;gap:12px;min-height:58px;padding:12px 0;font-variant-numeric:tabular-nums;}
+#listeningContent li:last-child {border-bottom:0;}
+#listeningContent li > span:first-child {color:var(--text-secondary);font-weight:500;}
+#listeningContent li > span:last-child {white-space:nowrap;color:var(--text-secondary);font-size:.85rem;}
+#listeningContent .listeningArtistRows li {grid-template-columns:minmax(0,1fr) auto;min-height:50px;}
+#listeningContent .listeningRankBar {height:3px;border-radius:4px;}
+:root[data-theme] #settingsCardSleep .settingsSleepQuickRow {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;}
+:root[data-theme] #settingsCardSleep .settingsSleepQuickRow button {min-width:0;min-height:44px;height:auto;white-space:normal;margin:0;}
+:root[data-theme] #settingsCardSleep .settingsSleepQuickRow [data-mins="end"],:root[data-theme] #settingsTabCancelSleepBtn {grid-column:1/-1;}
+:root[data-theme] #settingsTabOpenSleepModalBtn {min-height:44px;margin-top:8px;}
+:root[data-theme] select {appearance:none;background-image:linear-gradient(45deg,transparent 45%,currentColor 45% 62%,transparent 62%),linear-gradient(135deg,transparent 45%,currentColor 45% 62%,transparent 62%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 7px;background-repeat:no-repeat;padding-inline-end:32px;}
+@media(forced-colors:active){:root[data-theme] select{appearance:auto;background-image:none;}}
+@media(max-width:560px){#listeningContent .listeningToolbar {grid-template-columns:minmax(0,1fr) auto;}#listeningContent #listeningExport{grid-column:1/-1;justify-self:start;}#listeningContent .listeningToolbar button{padding-inline:8px;font-size:.82rem;} :root[data-theme] #settingsCardSleep .settingsSleepQuickRow {grid-template-columns:repeat(2,minmax(0,1fr));}}
+:root[data-theme=custom] #listeningContent li {min-height:var(--ct-activity-row-height,58px);}
+:root[data-theme=custom] #listeningContent .listeningRankBar {height:var(--ct-activity-bar-height,3px);}
+:root[data-theme=custom] #listeningContent ol {border-radius:var(--ct-activity-radius,10px);}
+:root[data-theme=custom] #settingsWorkspace :is(button.actionBtn,select,.settingsInput) {min-height:var(--ct-settings-control-height,44px);}
+#settingsChooseFolderBtn[hidden]{display:none!important;}
+#settingsCardFolders .settingsMobileFolderActions:has(#settingsChooseFolderBtn[hidden]) {grid-template-columns:1fr;}
+
+#settingsCardAudioDebug[data-diagnostics-enabled="false"] :is(#settingsAudioDebugGrid,#settingsAudioDebugLog,.settingsDebugLogActions) {display:none;}
+
+#listeningContent #listeningRows li {grid-template-columns:2ch 40px minmax(0,1fr) auto;gap:10px;align-items:center;}
+#listeningContent .listeningTrackCover {width:40px;height:40px;object-fit:cover;border-radius:5px;background:var(--bg-surface-1);display:block;}
+@media(max-width:360px){#listeningContent #listeningRows li {grid-template-columns:1.8ch 34px minmax(0,1fr) auto;gap:6px;}#listeningContent .listeningTrackCover {width:34px;height:34px;}}
+
+/* Explicit placement prevents fourth child wrapping into legacy three-column grid. */
+#listeningContent #listeningRows {padding-inline:12px;}
+#listeningContent #listeningRows li {display:grid;grid-template-columns:2ch 44px minmax(0,1fr) max-content;grid-template-areas:"rank art meta count";gap:10px;align-items:center;min-width:0;text-align:start;}
+#listeningContent .listeningTrackRank {grid-area:rank;text-align:center;}
+#listeningContent .listeningTrackCover {grid-area:art;width:44px;height:44px;}
+#listeningContent .listeningTrackMeta {grid-area:meta;min-width:0;justify-self:stretch;text-align:start;}
+#listeningContent .listeningTrackMeta strong,#listeningContent .listeningTrackMeta small {display:block;text-align:start;overflow-wrap:anywhere;}
+#listeningContent .listeningTrackMeta .listeningRankBar {max-width:180px;}
+#listeningContent .listeningTrackCount {grid-area:count;justify-self:end;text-align:end;}
+@media(max-width:420px){#listeningContent #listeningRows li{grid-template-columns:1.6ch 36px minmax(0,1fr) max-content;gap:6px;}#listeningContent .listeningTrackCover{width:36px;height:36px;}#listeningContent .listeningTrackCount{font-size:.75rem;}}
+:root[data-theme] .soulseekWorkspace :is(.slskActionCell,.slskTransferActions,.slskTransfersHeaderActions){display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px;}
+:root[data-theme] .soulseekWorkspace :is(.slskActionCell,.slskTransferActions,.slskTransfersHeaderActions) :is(button.slskIconAction,button.slskIconOnlyBtn){width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;display:inline-grid;place-items:center;line-height:1;}
+:root[data-theme] .soulseekWorkspace .slskIconAction .uiIcon{width:20px;height:20px;}
+:root[data-theme] .soulseekWorkspace .slskIconAction.enqueued{color:var(--text-accent);}
+:root[data-theme] .soulseekWorkspace .slskIconAction:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px;}
+.audioFeatureWiki dd{margin:3px 0 12px;line-height:1.55;color:var(--text-secondary);}
+.audioFeatureWiki dt{font-weight:650;}
+.audioFeatureControls label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;}
+.audioFeatureControls select{max-width:52%;min-height:44px;}

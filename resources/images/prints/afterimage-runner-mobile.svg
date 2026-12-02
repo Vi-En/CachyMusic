@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">
+<title>Runner mobile: directional chromatic print</title>
+<defs><linearGradient id="fade" x2="0" y2="1"><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="m"><rect width="400" height="440" fill="url(#fade)"/></mask></defs>
+<g mask="url(#m)">
+<path fill="#08d7c7" opacity=".12" d="M0 0H186L0 112ZM400 405H228L400 301Z"/>
+<path fill="#ffef00" opacity=".84" d="M0 0H130L0 78ZM400 397H293L400 333Z"/>
+<path fill="#ff286c" opacity=".9" d="M0 90L132 11 114 11 0 79ZM400 319L276 394H294L400 330Z"/>
+<path fill="#08d7c7" opacity=".8" d="M0 109L166 9H159L0 105ZM400 305L253 394H260L400 309Z"/>
+<path fill="#ffef00" opacity=".38" d="M0 250L60 214H76L0 260ZM400 160L340 196H324L400 150Z"/>
+</g></svg>

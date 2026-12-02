@@ -1,0 +1,152 @@
+/* Circular mode only. Artwork-only retains its full original aspect ratio. */
+@layer refinements {
+:root[data-presentation="thematic"] .turntableCon { isolation: isolate; }
+:root[data-presentation="thematic"] .vinylTurntable { box-shadow: none; border: 1px solid var(--border-medium); animation: none; }
+:root[data-presentation="thematic"] .vinylTurntable.spinning,
+:root[data-presentation="thematic"] .turntableCon.spinning .vinylTurntable { animation: none; }
+:root[data-presentation="thematic"] .turntableCenterVis { z-index: 3; overflow: hidden; }
+:root[data-presentation="thematic"] .turntableCenterCanvas { display: block; }
+/* Platter alignment invariant: keep artwork backdrop scoped inside the top turntableStage behind the platter. */
+:root[data-theme] .playerDeck { position:relative; isolation:isolate; flex-direction:column; align-items:center; }
+:root[data-theme] .turntableStage { position:relative; isolation:isolate; align-items:center; width:100%; padding-inline:8px; border-inline-width:0; }
+:root[data-theme] .turntableStage > .deckArtworkWrapper { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; border-radius:inherit; grid-column:auto; grid-row:auto; }
+:root[data-theme] .turntableStage > :not(.deckArtworkWrapper) { position:relative; z-index:2; }
+:root[data-theme] .playerDeck .turntableCon { align-self:center; margin-inline:auto; transform:none; }
+@media (max-width:768px), (max-height:500px) and (orientation:landscape) {
+ :root[data-theme] .playerDeck.mobileActive { display:flex; }
+}
+/* Keep background coverage independent of platter geometry. */
+:root[data-theme] .playerDeck { --player-inline-inset:clamp(12px,2vw,24px); padding-inline:var(--player-inline-inset); }
+:root[data-theme]:is([data-presentation="thematic"],[data-presentation="wave"],[data-presentation="dash"]) .playerDeck:not(.empty-deck) { padding-block-start:0; padding-inline:0; }
+:root[data-theme]:is([data-presentation="thematic"],[data-presentation="wave"],[data-presentation="dash"]) .playerDeck:not(.empty-deck) .turntableStage { width:100%; align-self:center; border:0; border-radius:0; isolation:isolate; }
+:root[data-theme]:is([data-presentation="thematic"],[data-presentation="wave"],[data-presentation="dash"]) .playerDeck:not(.empty-deck) > :is(.trackMeta,.timelineCon,.mediaCon,.deckAudioControls) { width:min(calc(100% - 2 * var(--player-inline-inset)),var(--player-content-width)); }
+:root[data-presentation="artwork"] .deckArtworkWrapper,.playerDeck.empty-deck .deckArtworkWrapper { display:none; }
+@media (max-width:768px), (max-height:500px) and (orientation:landscape) {
+ :root[data-theme] .playerDeck.mobileActive { --player-inline-inset:max(12px,var(--safe-left),var(--safe-right)); padding-inline:var(--player-inline-inset); }
+}
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 540px) {
+ :root[data-theme] .mobileTabBar {
+  min-height: 46px;
+  padding-block: 2px max(2px, var(--safe-bottom));
+ }
+ :root[data-theme] .mobileTabBtn {
+  min-height: 44px;
+  flex-direction: row;
+  gap: 6px;
+  padding: 4px 8px;
+ }
+ :root[data-theme] .playerDeck.mobileActive {
+  display: grid;
+  container-type: size;
+  grid-template-columns: minmax(170px, 38%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  align-content: stretch;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 6px max(16px, var(--safe-right)) 6px max(16px, var(--safe-left));
+  overflow-y: auto;
+  scroll-padding-bottom: 12px;
+ }
+ :root[data-theme] .playerDeck.mobileActive.empty-deck {
+  grid-template-rows: minmax(140px, 1fr);
+ }
+ :root[data-theme] .playerDeck.mobileActive .turntableStage {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  min-height: 0;
+  height: 100%;
+  align-self: stretch;
+  justify-content: center;
+  padding: 4px;
+  flex: none;
+  width: 100%;
+ }
+ :root[data-theme] .playerDeck.mobileActive .turntableCon {
+  width: min(210px, 100cqw, max(96px, calc(100cqh - 54px)));
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckTopControls {
+  margin-top: 4px;
+  padding: 2px;
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckTopControls .deckActionBtn {
+  min-height: 44px;
+  padding: 0 11px;
+ }
+ :root[data-theme][data-presentation] .playerDeck.mobileActive:not(.empty-deck) > :is(.trackMeta, .timelineCon, .mediaCon, .deckAudioControls) {
+  grid-column: 2;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+ }
+ :root[data-theme] .playerDeck.mobileActive:not(.empty-deck) .trackMeta {
+  align-self: center;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  padding-block: 0;
+ }
+ :root[data-theme] .playerDeck.mobileActive .trackMeta #trackName {
+  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+ }
+ :root[data-theme] .playerDeck.mobileActive .trackMeta :is(.albumName, .signalPathBadge) {
+  display: none;
+ }
+ :root[data-theme] .playerDeck.mobileActive :is(.timelineCon, #progressCon) {
+  min-height: 36px;
+ }
+ :root[data-theme] .playerDeck.mobileActive .mediaCon {
+  padding-block: 0;
+  width: 100%;
+ }
+ :root[data-theme] .playerDeck.mobileActive .mediaCon .mediaBtn {
+  min-width: 44px;
+  min-height: 44px;
+ }
+ :root[data-theme] .playerDeck.mobileActive .mediaCon .playPauseBtn {
+  width: 46px;
+  height: 46px;
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckAudioControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckAudioControls > .volumeDeck {
+  grid-column: 1;
+  min-width: 0;
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckAudioControls > .audioProcessingBar {
+  grid-column: 2;
+ }
+ :root[data-theme] .playerDeck.mobileActive .deckAudioControls .volumeDeck :is(.muteBtn, .volumeSlider),
+ :root[data-theme] .playerDeck.mobileActive .deckAudioControls .eqDeckBtn {
+  min-height: 44px;
+ }
+}
+/* Theme materials, with consistent control placement. */
+:root[data-theme] { --artwork-backdrop-opacity:.22; }
+:root[data-theme="minimalist-light"], :root[data-theme="paper-sonata"] { --artwork-backdrop-opacity:.16; }
+:root[data-theme="minimalist-obsidian"], :root[data-theme="carbon-signal"] { --artwork-backdrop-opacity:.18; }
+:root[data-theme="minimalist-warm"], :root[data-theme="copper-reel"] { --artwork-backdrop-opacity:.24; }
+:root[data-theme="blue-note-console"] { --artwork-backdrop-opacity:.22; }
+:root[data-theme="orchid-matrix"] { --artwork-backdrop-opacity:.22; }
+:root[data-theme="solar-eclipse"] { --artwork-backdrop-opacity:.26; }
+:root[data-theme="paper-sonata"] .trackMeta { border-block-end:1px solid var(--quiet-line); }
+:root[data-theme="carbon-signal"][data-presentation="artwork"] .turntableStage { border-block-end:1px solid var(--quiet-line); }
+:root[data-theme="blue-note-console"][data-presentation="artwork"] .turntableStage { border-block:1px solid var(--quiet-line); }
+:root[data-theme="copper-reel"] .playerDeck .mediaCon { background:var(--quiet-fill); border-radius:var(--control-radius); }
+:root[data-theme="orchid-matrix"] .playerDeck .mediaCon { background:var(--quiet-fill); border-radius:16px; }
+:root[data-theme] .deckArtworkScrim { background:linear-gradient(to bottom, var(--workspace-canvas) 0%,transparent 20%,transparent 55%,var(--workspace-canvas) 100%); }
+:root[data-theme="nms"][data-presentation="artwork"] .turntableStage { background:var(--quiet-fill); border-block-end:2px solid var(--accent-color); }
+:root[data-theme="euclid-horizon"][data-presentation="artwork"] .turntableStage { background:var(--workspace-panel); border-block:1px solid var(--quiet-line); }
+:root[data-theme="sentinel"][data-presentation="artwork"] .turntableStage { background:var(--quiet-fill); border-block:2px solid var(--quiet-line); }
+:root[data-theme="minimalist-dark"][data-presentation="artwork"] .turntableStage { background:var(--quiet-fill); border-block:1px solid var(--quiet-line); }
+:root[data-theme="minimalist-obsidian"] .playerDeck { background: var(--workspace-canvas); }
+:root[data-theme="minimalist-obsidian"] .playerDeck .mediaCon { border:0; }
+:root[data-theme="minimalist-light"] .trackMeta { border-block-end:1px solid var(--quiet-line); }
+:root[data-theme="minimalist-warm"] .playerDeck .mediaCon { background:var(--quiet-fill); border-radius:var(--control-radius); }
+:root[data-theme="alien-paradise"] .playerDeck .mediaCon { background:var(--quiet-fill); border-radius:24px 8px; }
+:root[data-theme="dissonance"] .playerDeck .mediaCon { border-block-end:2px solid var(--quiet-line); }
+}
+@layer refinements{.turntableCenterVis[data-core-preview]{background-size:contain;background-position:center;background-repeat:no-repeat;}}

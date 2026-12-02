@@ -1,0 +1,23 @@
+{
+  "name": "cachymusic",
+  "version": "3.0.0-dev.7.57",
+  "description": "Local-first music player with optional DSP and Soulseek",
+  "main": "server/soulseek-service.js",
+  "scripts": {
+    "start": "python3 bin/desktop-launcher.py",
+    "soulseek": "node server/soulseek-service.js"
+  },
+  "keywords": [
+    "music-player",
+    "dsp",
+    "soulseek"
+  ],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "slsk-client": "2.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
