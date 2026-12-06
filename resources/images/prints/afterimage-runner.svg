@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+<title>Runner: directional chromatic print</title>
+
+<path fill="#08d7c7" opacity=".09" d="M0 0H391L0 235ZM1200 500H804L1200 262Z"/>
+<path fill="#ffef00" opacity=".82" d="M0 0H232L0 139Z M1200 500H1006L1200 383Z"/>
+<path fill="#ff286c" opacity=".8" d="M0 155L207 31 173 31 0 135Z M1200 367L980 500H1017L1200 390Z"/>
+<path fill="#08d7c7" opacity=".66" d="M0 185L286 13H273L0 177Z M1200 345L943 500H955L1200 352Z"/>
+<path fill="#ffef00" opacity=".3" d="M0 321L158 226H192L0 341Z M1200 172L1042 267H1008L1200 152Z"/>
+<g fill="none" stroke="#48dbe5" stroke-width="1.5" opacity=".3"><path d="M0 380H110L166 346H278M1200 119H1090L1034 153H922"/></g>
+</svg>

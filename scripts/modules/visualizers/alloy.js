@@ -1,0 +1,548 @@
+import { setCanvasShadowBlur } from './canvas-shadow.js';
+
+import { emitTurntableShockwave, store } from '../state.js';
+import { drawInstrumentRim } from './instrument-rim.js';
+let sentinelTime = 0;
+function drawScene(ctx, width, height, playing, now, dt, beatPulse, snarePulse, smoothBass, smoothMid, smoothTreble, fidelity = 1.0, bands = null) {
+    if (!ctx || width === 0 || height === 0) return;
+    const turntableShockwaves = store.state.turntableShockwaves;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const maxRadius = Math.min(width, height) * 0.48;
+    const hubRadius = Math.min(width, height) * 0.21;
+    const s = hubRadius / 54;
+
+    if (playing) {
+        sentinelTime += dt * (0.85 + beatPulse * 0.85) * fidelity;
+    } else {
+        sentinelTime += dt * 0.20 * fidelity;
+    }
+
+    const isCombat = playing && (beatPulse > 0.38);
+
+
+    if (playing && fidelity > 0.15) {
+        if (beatPulse > 0.38 && Math.random() < 0.45) {
+            emitTurntableShockwave(centerX, centerY, hubRadius, maxRadius, 0.85 * fidelity, '#ff2a00');
+        } else if (snarePulse > 0.42 && Math.random() < 0.40) {
+            emitTurntableShockwave(centerX, centerY, hubRadius, maxRadius, 0.80 * fidelity, '#00e5ff');
+        }
+    }
+    for (let i = turntableShockwaves.length - 1; i >= 0; i--) {
+        const sw = turntableShockwaves[i];
+        sw.r += sw.speed * dt;
+        const prog = (sw.r - sw.minR) / (sw.maxR - sw.minR);
+        if (prog >= 1.0) { turntableShockwaves.splice(i, 1); continue; }
+        const currentAlpha = sw.alpha * (1.0 - prog) * (0.35 + 0.65 * fidelity);
+        ctx.save();
+        ctx.strokeStyle = sw.color === '#ff2a00' ? `rgba(255, 42, 0, ${currentAlpha})` : `rgba(0, 229, 255, ${currentAlpha})`;
+        ctx.shadowColor = sw.color || '#00e5ff';
+        setCanvasShadowBlur(ctx, (10 + beatPulse * 10 * (0.35 + 0.65 * fidelity)) * s);
+        ctx.lineWidth = Math.max(1.0, (2.2 + beatPulse * 1.5) * (1.0 - prog * 0.5));
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+
+    if (fidelity > 0.005) {
+        ctx.save();
+        ctx.globalAlpha = fidelity;
+        ctx.translate(centerX, centerY);
+
+
+        const bgGrad = ctx.createRadialGradient(0, 0, hubRadius * 0.5, 0, 0, maxRadius);
+        bgGrad.addColorStop(0, '#090e17');
+        bgGrad.addColorStop(0.45, '#05080e');
+        bgGrad.addColorStop(0.85, '#03050a');
+        bgGrad.addColorStop(1, '#020306');
+        ctx.beginPath();
+        ctx.arc(0, 0, maxRadius, 0, Math.PI * 2);
+        ctx.fillStyle = bgGrad;
+        ctx.fill();
+
+
+        const haloGrad = ctx.createRadialGradient(0, 0, hubRadius, 0, 0, maxRadius * 0.95);
+        haloGrad.addColorStop(0, isCombat ? 'rgba(255, 42, 0, 0.14)' : 'rgba(0, 229, 255, 0.12)');
+        haloGrad.addColorStop(0.4, isCombat ? 'rgba(255, 42, 0, 0.05)' : 'rgba(0, 229, 255, 0.04)');
+        haloGrad.addColorStop(1, 'rgba(2, 4, 8, 0)');
+        ctx.beginPath();
+        ctx.arc(0, 0, maxRadius * 0.95, 0, Math.PI * 2);
+        ctx.fillStyle = haloGrad;
+        ctx.fill();
+
+
+        ctx.save();
+        ctx.rotate(-sentinelTime * 0.05);
+        const outerRimR = maxRadius * 0.97;
+        const innerRimR = maxRadius * 0.925;
+        ctx.beginPath();
+        ctx.arc(0, 0, outerRimR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+
+
+        const teethCount = 48;
+        for (let t = 0; t < teethCount; t++) {
+            const tAng = (t * Math.PI * 2) / teethCount;
+            const isCardinal = (t % 12 === 0);
+            const isSub = (t % 4 === 0);
+            const rStart = isCardinal ? innerRimR * 0.96 : (isSub ? innerRimR * 0.98 : innerRimR);
+            const cosT = Math.cos(tAng);
+            const sinT = Math.sin(tAng);
+            ctx.beginPath();
+            ctx.moveTo(cosT * rStart, sinT * rStart);
+            ctx.lineTo(cosT * outerRimR, sinT * outerRimR);
+            ctx.strokeStyle = isCardinal ? '#ff2a00' : (isSub ? '#00e5ff' : 'rgba(248, 250, 252, 0.22)');
+            ctx.lineWidth = isCardinal ? 1.8 : (isSub ? 1.2 : 0.8);
+            ctx.stroke();
+        }
+
+
+        for (let c = 0; c < 4; c++) {
+            const cAng = (c * Math.PI) / 2;
+            ctx.save();
+            ctx.rotate(cAng);
+            ctx.translate(outerRimR * 0.99, 0);
+            ctx.beginPath();
+            ctx.moveTo(-6 * s, -4 * s);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(-6 * s, 4 * s);
+            ctx.strokeStyle = '#00e5ff';
+            ctx.lineWidth = 1.4 * s;
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.restore();
+
+
+        ctx.save();
+        ctx.rotate(sentinelTime * 0.08);
+        const gyroOuterR = maxRadius * 0.87;
+        const segments = 4;
+        const segGap = 0.22;
+        const segSpan = (Math.PI * 2 / segments) - segGap;
+        for (let sg = 0; sg < segments; sg++) {
+            const sgStart = sg * (Math.PI * 2 / segments) + segGap / 2;
+            const sgEnd = sgStart + segSpan;
+            ctx.beginPath();
+            ctx.arc(0, 0, gyroOuterR, sgStart, sgEnd);
+            ctx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+            ctx.lineWidth = 1.2 * s;
+            ctx.stroke();
+
+
+            const cosStart = Math.cos(sgStart);
+            const sinStart = Math.sin(sgStart);
+            ctx.beginPath();
+            ctx.moveTo(cosStart * (gyroOuterR - 3 * s), sinStart * (gyroOuterR - 3 * s));
+            ctx.lineTo(cosStart * (gyroOuterR + 3 * s), sinStart * (gyroOuterR + 3 * s));
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5 * s;
+            ctx.stroke();
+        }
+
+        ctx.restore();
+
+
+        ctx.save();
+        ctx.rotate(-sentinelTime * 0.12);
+        const gyroInnerR = maxRadius * 0.76;
+        ctx.beginPath();
+        ctx.arc(0, 0, gyroInnerR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.18)';
+        ctx.lineWidth = 1.0;
+        ctx.setLineDash([3 * s, 5 * s]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+
+        const numRays = 64;
+        const rayBaseR = hubRadius * 1.16;
+        const maxRayLen = (gyroInnerR * 0.94 - rayBaseR);
+        ctx.save();
+        let prevTipX = 0, prevTipY = 0, firstTipX = 0, firstTipY = 0;
+        for (let sp = 0; sp < numRays; sp++) {
+            const spAng = (sp * Math.PI * 2) / numRays + sentinelTime * 0.03;
+            let bVal = 0.16;
+            if (bands && bands.length > 0) {
+                const bIdx = Math.floor((sp / numRays) * bands.length);
+                bVal = bands[bIdx] || 0.16;
+            } else if (playing) {
+                bVal = 0.18 + 0.32 * Math.sin(now * 0.0035 + sp * 0.28);
+            }
+            const rayLen = bVal * maxRayLen * (0.88 + beatPulse * 0.38);
+            const cosA = Math.cos(spAng);
+            const sinA = Math.sin(spAng);
+            const startX = cosA * rayBaseR;
+            const startY = sinA * rayBaseR;
+            const tipX = cosA * (rayBaseR + rayLen);
+            const tipY = sinA * (rayBaseR + rayLen);
+
+
+            const normSp = sp / numRays;
+            let strokeColor = '#00e5ff';
+            if (normSp < 0.25 || normSp > 0.75) {
+                strokeColor = '#ff2a00';
+            } else if (normSp < 0.40 || normSp > 0.60) {
+                strokeColor = '#ff9100';
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(tipX, tipY);
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = Math.max(0.9, (1.2 + bVal * 1.6) * s);
+            ctx.shadowColor = strokeColor;
+            setCanvasShadowBlur(ctx, (4 + bVal * 8) * s);
+            ctx.stroke();
+
+
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, (1.0 + bVal * 1.8) * s, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = '#ffffff';
+            setCanvasShadowBlur(ctx, (6 + bVal * 10) * s);
+            ctx.fill();
+
+
+            if (sp === 0) {
+                firstTipX = tipX;
+                firstTipY = tipY;
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(prevTipX, prevTipY);
+                ctx.lineTo(tipX, tipY);
+                ctx.strokeStyle = `rgba(0, 229, 255, ${0.12 + bVal * 0.25})`;
+                ctx.lineWidth = 0.6 * s;
+                setCanvasShadowBlur(ctx, 0);
+                ctx.stroke();
+            }
+            prevTipX = tipX;
+            prevTipY = tipY;
+        }
+        if (numRays > 1) {
+            ctx.beginPath();
+            ctx.moveTo(prevTipX, prevTipY);
+            ctx.lineTo(firstTipX, firstTipY);
+            ctx.strokeStyle = 'rgba(0, 229, 255, 0.15)';
+            ctx.lineWidth = 0.6 * s;
+            ctx.stroke();
+        }
+        ctx.restore();
+
+
+        if (playing) {
+            ctx.save();
+            ctx.rotate(now * 0.002);
+            const radarSweepR = gyroInnerR * 0.98;
+            const sweepGrad = ctx.createRadialGradient(0, 0, hubRadius, 0, 0, radarSweepR);
+            if (isCombat) {
+                sweepGrad.addColorStop(0, 'rgba(255, 42, 0, 0.45)');
+                sweepGrad.addColorStop(0.5, 'rgba(255, 42, 0, 0.18)');
+                sweepGrad.addColorStop(1, 'rgba(255, 42, 0, 0)');
+            } else {
+                sweepGrad.addColorStop(0, 'rgba(0, 229, 255, 0.35)');
+                sweepGrad.addColorStop(0.5, 'rgba(0, 229, 255, 0.12)');
+                sweepGrad.addColorStop(1, 'rgba(0, 229, 255, 0)');
+            }
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, radarSweepR, -0.42, 0);
+            ctx.closePath();
+            ctx.fillStyle = sweepGrad;
+            ctx.fill();
+
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(radarSweepR, 0);
+            ctx.strokeStyle = isCombat ? '#ff2a00' : '#00e5ff';
+            ctx.lineWidth = 1.8 * s;
+            ctx.shadowColor = isCombat ? '#ff2a00' : '#00e5ff';
+            setCanvasShadowBlur(ctx, 12 * s);
+            ctx.stroke();
+
+
+            [0.45, 0.72, 0.88].forEach((distMult) => {
+                const bx = radarSweepR * distMult;
+                const by = 0;
+                ctx.beginPath();
+                ctx.arc(bx, by, (1.8 + snarePulse * 1.5) * s, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = '#ffffff';
+                setCanvasShadowBlur(ctx, 8 * s);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+
+
+        ctx.save();
+        const numParticles = 32;
+        for (let p = 0; p < numParticles; p++) {
+            const pSpeed = 0.0007 + (p % 4) * 0.0003;
+            const pPhase = (now * pSpeed + p * 1.37) % (Math.PI * 2);
+            const pOrbitR = hubRadius * 1.15 + ((p * 37) % Math.round(maxRadius * 0.65 - hubRadius));
+            const pTilt = 0.55 + ((p % 5) * 0.08);
+            const px = Math.cos(pPhase) * pOrbitR;
+            const py = Math.sin(pPhase) * pOrbitR * pTilt;
+            const pAlpha = 0.35 + 0.55 * Math.abs(Math.sin(pPhase));
+            const pSize = (1.2 + ((p % 3) * 0.7) + beatPulse * 0.6) * s;
+            const isAmberParticle = (p % 3 === 0);
+
+            ctx.beginPath();
+            ctx.arc(px, py, pSize, 0, Math.PI * 2);
+            ctx.fillStyle = isAmberParticle ? `rgba(255, 145, 0, ${pAlpha})` : `rgba(0, 229, 255, ${pAlpha})`;
+            ctx.shadowColor = isAmberParticle ? '#ff9100' : '#00e5ff';
+            setCanvasShadowBlur(ctx, 6 * s);
+            ctx.fill();
+        }
+        ctx.restore();
+
+
+        ctx.save();
+        const arcR = gyroOuterR + 1.5 * s;
+        const arcSpan = 0.44;
+        const arcStart = -Math.PI / 2 - arcSpan;
+        const arcEnd = -Math.PI / 2 + arcSpan;
+
+
+        ctx.beginPath();
+        ctx.arc(0, 0, arcR + 15 * s, arcStart, arcEnd);
+        ctx.arc(0, 0, arcR - 9 * s, arcEnd, arcStart, true);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(6, 10, 18, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle = isCombat ? 'rgba(255, 42, 0, 0.75)' : 'rgba(0, 229, 255, 0.55)';
+        ctx.lineWidth = 1.0 * s;
+        ctx.stroke();
+
+
+        ctx.font = `800 ${Math.max(6, Math.round(7.5 * s))}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ff3d00';
+        ctx.shadowColor = '#ff2a00';
+        setCanvasShadowBlur(ctx, (8 + beatPulse * 10) * s);
+
+
+        const pipsCount = 5;
+        for (let p = 0; p < pipsCount; p++) {
+            const pFrac = (p - (pipsCount - 1) / 2) / (pipsCount - 1);
+            const pipAngle = -Math.PI / 2 + pFrac * (arcSpan * 1.25);
+            const pipR = arcR - 1.5 * s;
+            const pipX = Math.cos(pipAngle) * pipR;
+            const pipY = Math.sin(pipAngle) * pipR;
+
+            ctx.save();
+            ctx.translate(pipX, pipY);
+            ctx.rotate(pipAngle + Math.PI / 4);
+            const pipSz = (4.0 + beatPulse * 1.8) * s;
+            ctx.fillStyle = '#ff2a00';
+            ctx.shadowColor = '#ff2a00';
+            setCanvasShadowBlur(ctx, (10 + beatPulse * 12) * s);
+            ctx.fillRect(-pipSz / 2, -pipSz / 2, pipSz, pipSz);
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.0 * s;
+            ctx.strokeRect(-pipSz / 2, -pipSz / 2, pipSz, pipSz);
+
+
+            if (playing && beatPulse > 0.35) {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.lineWidth = 0.6 * s;
+                ctx.strokeRect(-pipSz * 0.9, -pipSz * 0.9, pipSz * 1.8, pipSz * 1.8);
+            }
+            ctx.restore();
+        }
+        ctx.restore();
+
+
+        ctx.save();
+        const diagSpan = 0.42;
+        const diagStart = Math.PI / 2 - diagSpan;
+        const diagEnd = Math.PI / 2 + diagSpan;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, arcR + 9 * s, diagStart, diagEnd);
+        ctx.arc(0, 0, arcR - 9 * s, diagEnd, diagStart, true);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(6, 10, 18, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.60)';
+        ctx.lineWidth = 1.0 * s;
+        ctx.stroke();
+
+        ctx.font = `700 ${Math.max(5, Math.round(6.5 * s))}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#00e5ff';
+        ctx.shadowColor = '#00e5ff';
+        setCanvasShadowBlur(ctx, 6 * s);
+
+        ctx.restore();
+
+        ctx.restore();
+    }
+
+
+    ctx.save();
+    ctx.translate(centerX, centerY);
+
+
+    const hoverY = playing
+        ? (Math.sin(sentinelTime * 2.2) * (2.8 * s) - (beatPulse * 3.8 * s))
+        : (Math.sin(sentinelTime * 1.1) * (1.0 * s));
+    const bankAng = playing
+        ? (Math.sin(now * 0.0022) * 0.035 + snarePulse * 0.025)
+        : 0;
+
+
+    ctx.beginPath();
+    ctx.arc(0, 0, hubRadius, 0, Math.PI * 2);
+    const dockGrad = ctx.createRadialGradient(0, 0, hubRadius * 0.25, 0, 0, hubRadius);
+    dockGrad.addColorStop(0, '#0c1422');
+    dockGrad.addColorStop(0.65, '#070b14');
+    dockGrad.addColorStop(1, '#03050a');
+    ctx.fillStyle = dockGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.75)';
+    ctx.lineWidth = Math.max(1.6, 2.2 * s);
+    ctx.shadowColor = '#00e5ff';
+    setCanvasShadowBlur(ctx, (12 + beatPulse * 14) * s);
+    ctx.stroke();
+
+
+    for (let b = 0; b < 12; b++) {
+        const bAng = (b * Math.PI * 2) / 12;
+        const bx = Math.cos(bAng) * (hubRadius * 0.92);
+        const by = Math.sin(bAng) * (hubRadius * 0.92);
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.2 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fill();
+    }
+
+
+    ctx.beginPath();
+    ctx.arc(0, 0, hubRadius * 0.78, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(0, 229, 255, ${0.25 + beatPulse * 0.35})`;
+    ctx.lineWidth = 1.0 * s;
+    ctx.setLineDash([4 * s, 4 * s]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+
+    ctx.translate(0, hoverY);
+    drawDeltaCraft(ctx, s, playing, beatPulse, smoothBass);
+
+    ctx.restore();
+}
+
+function drawDeltaCraft(ctx, s, playing, beatPulse, smoothBass) {
+    const energy = playing ? Math.min(1, Math.max(0, beatPulse * 0.65 + smoothBass * 0.45)) : 0;
+
+
+    const plumeLen = (12 + energy * 24) * s;
+    const plumeW = (3.4 + energy * 1.4) * s;
+    for (const tx of [-7.5 * s, 7.5 * s]) {
+        ctx.save();
+        const jet = ctx.createLinearGradient(tx, 14 * s, tx, 14 * s + plumeLen);
+        jet.addColorStop(0, 'rgba(224, 247, 250, 0.92)');
+        jet.addColorStop(0.45, 'rgba(56, 189, 248, 0.45)');
+        jet.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.beginPath();
+        ctx.moveTo(tx - plumeW * 0.5, 14 * s);
+        ctx.lineTo(tx, 14 * s + plumeLen);
+        ctx.lineTo(tx + plumeW * 0.5, 14 * s);
+        ctx.closePath();
+        ctx.fillStyle = jet;
+        ctx.fill();
+        ctx.restore();
+    }
+
+
+    const sweep = playing ? beatPulse * 1.8 * s : 0;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, -25 * s);
+    ctx.lineTo(24 * s + sweep, 10 * s);
+    ctx.lineTo(13 * s, 15 * s);
+    ctx.lineTo(5 * s, 12 * s);
+    ctx.lineTo(-5 * s, 12 * s);
+    ctx.lineTo(-13 * s, 15 * s);
+    ctx.lineTo(-24 * s - sweep, 10 * s);
+    ctx.closePath();
+    const hullGrad = ctx.createLinearGradient(0, -25 * s, 0, 15 * s);
+    hullGrad.addColorStop(0, '#f8fafc');
+    hullGrad.addColorStop(0.48, '#cbd5e1');
+    hullGrad.addColorStop(1, '#334155');
+    ctx.fillStyle = hullGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(103, 232, 249, 0.8)';
+    ctx.lineWidth = Math.max(1, 1.2 * s);
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+    setCanvasShadowBlur(ctx, (4 + energy * 4) * s);
+    ctx.stroke();
+
+
+    setCanvasShadowBlur(ctx, 0);
+    ctx.beginPath();
+    ctx.moveTo(0, -17 * s);
+    ctx.lineTo(5.5 * s, -3 * s);
+    ctx.lineTo(4 * s, 7 * s);
+    ctx.lineTo(-4 * s, 7 * s);
+    ctx.lineTo(-5.5 * s, -3 * s);
+    ctx.closePath();
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
+    ctx.lineWidth = Math.max(0.7, 0.85 * s);
+    ctx.stroke();
+
+    drawHullVents(ctx, s, 0.52, playing ? beatPulse : 0);
+    ctx.restore();
+}
+
+function drawDockScene(ctx, cx, cy, s, playing, now, dt, beatPulse, snarePulse, smoothBass) {
+    ctx.save();
+    const hoverY = playing ? Math.sin(now * 0.0036) * (2.6 * s) : Math.sin(now * 0.0018) * (1.0 * s);
+    const bankAngle = playing ? (Math.sin(now * 0.0024) * 0.03 + (snarePulse * 0.02)) : 0;
+    ctx.translate(cx, cy + hoverY);
+    ctx.rotate(bankAngle);
+    drawDeltaCraft(ctx, s, playing, beatPulse, smoothBass);
+    ctx.restore();
+}
+
+
+export function drawCore(ctx, width, height, playing, now, dt, beat, snare, bass, mid, treble, fidelity, bands) {
+    ctx.save();
+    try {
+        ctx.translate(width * .04, height * .04);
+        ctx.scale(.92, .92);
+        drawScene(ctx, width, height, playing, now, dt, beat, snare, bass, mid, treble, fidelity, bands);
+    } finally { ctx.restore(); }
+    drawInstrumentRim(ctx, width, height, 'alloy', playing ? beat : 0);
+}
+export { drawDockScene };
+
+function drawHullVents(ctx, scale, size, energy) {
+    const s = scale * size;
+    ctx.save();
+    setCanvasShadowBlur(ctx, 0);
+    for (const side of [-1, 1]) {
+        const x = side < 0 ? -10 * s : 3 * s;
+        ctx.fillStyle = '#18232e';
+        ctx.fillRect(x, -9 * s, 7 * s, 19 * s);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = Math.max(.6, s * .55);
+        ctx.strokeRect(x, -9 * s, 7 * s, 19 * s);
+        ctx.fillStyle = `rgba(100, 208, 220, ${0.45 + Math.min(1, Math.max(0, energy)) * 0.4})`;
+        for (let row = 0; row < 4; row++) ctx.fillRect(x + s, (-6 + row * 4) * s, 5 * s, s);
+    }
+    ctx.restore();
+}

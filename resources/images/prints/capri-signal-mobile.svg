@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice">
+<title>Capri mobile: crimson cut composition</title>
+<defs><linearGradient id="fade" x2="0" y2="1"><stop offset=".65" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="m"><rect width="400" height="440" fill="url(#fade)"/></mask></defs>
+<g mask="url(#m)">
+<path fill="#ff094a" opacity=".22" d="M0 0H145L75 76 113 63 0 228Z M400 108L337 178 369 167 280 342 400 275Z"/>
+<path fill="#ff094a" opacity=".83" d="M0 10L100 0 40 63 76 48 0 135Z M400 207L344 269 372 256 322 320 400 288Z"/>
+<path fill="#27f577" opacity=".6" d="M0 147L30 122 10 191 0 197Z M400 298L365 316 400 332Z"/>
+<path fill="#086fe8" opacity=".78" d="M0 202L24 185 0 217Z M400 341L364 332 400 350Z"/>
+<path fill="none" stroke="#ff094a" stroke-opacity=".4" d="M0 312H34L60 286M400 83H370L349 105"/>
+</g></svg>

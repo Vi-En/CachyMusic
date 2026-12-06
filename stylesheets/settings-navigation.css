@@ -1,0 +1,23 @@
+@layer refinements {
+:root[data-theme] .settingsWorkspace .settingsCategoryNav { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; padding-block:2px 8px; }
+:root[data-theme] .settingsWorkspace .settingsCatBtn { min-width:0; max-width:100%; min-height:44px; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
+:root[data-theme] .settingsWorkspace .settingsCol { min-width:0; }
+@media (max-width:768px) {
+  :root[data-theme] .settingsWorkspace .settingsCategoryNav { grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); }
+  :root[data-theme] .settingsWorkspace .settingsCatBtn { font-size:.875rem; padding-inline:3px; }
+}
+@media (max-width:360px) {
+  :root[data-theme] .settingsWorkspace .settingsCatBtn { font-size:.8125rem; }
+}
+}
+@layer refinements {
+:root[data-theme] .settingsWorkspace .settingsCategoryNav {align-items:stretch;}
+:root[data-theme] .settingsWorkspace .settingsCatBtn {display:flex;align-items:center;justify-content:center;text-align:center;}
+:root[data-theme] .settingsWorkspace .settingsCatBtn.active {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent-color) 52%, transparent);}
+:root[data-theme] .settingsWorkspace .settingsSectionPanel[hidden],
+:root[data-theme] .settingsWorkspace .settingsCol[hidden] {display:none !important;}
+@media (min-width:1021px) {
+  :root[data-theme] .settingsWorkspace > * {width:min(100%,1180px);}
+  :root[data-theme] .settingsWorkspace .settingsLayoutGrid:not([data-active-cat="library"]):not([data-active-cat="system"]):not([data-active-cat="privacy"]):not([data-active-cat="activity"]) {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+}
